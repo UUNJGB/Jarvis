@@ -1,0 +1,12 @@
+name: Build IPA
+on: [push, workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen
+      - run: xcodebuild -project Jarvis.xcodeproj -target Jarvis -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
+      - run: mkdir Payload && cp -R build/Release-iphoneos/Jarvis.app Payload/ && zip -r Jarvis.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: Jarvis-ipa, path: Jarvis.ipa}
