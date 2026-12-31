@@ -1,0 +1,24 @@
+name: Jarvis
+options:
+  deploymentTarget: {iOS: "18.0"}
+targets:
+  Jarvis:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.jarvis
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        CFBundleDisplayName: Jarvis
+        NSMicrophoneUsageDescription: Jarvis listens only after you activate it.
+        NSSpeechRecognitionUsageDescription: Turns your speech into commands.
+        NSCalendarsFullAccessUsageDescription: Reads and adds events you ask about.
+        NSRemindersFullAccessUsageDescription: Reads and adds your reminders.
+        NSContactsUsageDescription: Finds numbers for calls and messages.
+        NSLocationWhenInUseUsageDescription: Gets local weather.
